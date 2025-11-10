@@ -1,0 +1,389 @@
+/* ... (estilos .course-detail-container, .back-button-primary, .course-detail-layout, .course-sidebar, .course-main-content, .course-sidebar-image) ... */
+
+.course-detail-container {
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -20%, rgba(80, 80, 120, 0.15), var(--background) 70%);
+  background-attachment: fixed;
+  color: var(--text);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.back-button-primary {
+  background: var(--primary);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+}
+
+.back-button-primary:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.course-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 5%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.course-sidebar {
+  position: static; 
+}
+
+.course-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.course-sidebar-image {
+  width: 100%;
+  border-radius: 16px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+.course-sidebar h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* --- ⬇⬇⬇ INICIO DE LO NUEVO ⬇⬇⬇ --- */
+.course-sidebar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem; /* Espacio después del título */
+  padding-bottom: 1.5rem; /* Espacio antes del fin de la sidebar (en móvil) */
+  border-bottom: 1px solid var(--border); /* Separador sutil */
+  margin-bottom: 1.5rem; /* Espacio en móvil antes del contenido principal */
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem; /* Más legible */
+  color: var(--textSecondary);
+}
+
+.meta-item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary); /* Iconos con el color de acento */
+  flex-shrink: 0; /* Evita que el icono se encoja */
+}
+/* --- ⬆⬆⬆ FIN DE LO NUEVO ⬆⬆⬆ --- */
+
+
+/* --- MEDIA QUERY PARA ESCRITORIO --- */
+@media (min-width: 1024px) {
+  .course-detail-layout {
+    grid-template-columns: 350px 1fr;
+    gap: 3rem;
+  }
+  
+  .course-sidebar {
+    position: sticky;
+    top: 2rem;
+    height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+
+  /* --- AJUSTE MODIFICADO --- */
+  .course-sidebar-meta {
+    padding-bottom: 1.25rem;
+    /* En escritorio, el margin-bottom no es necesario */
+    margin-bottom: 0; 
+  }
+}
+
+
+/* ... (El resto de estilos: .progress-bar-section-wrapper, .progress-bar-section, .course-tabs, .tab-button, .course-content-grid, .tab-content-wrapper, .course-section, etc. no cambian) ... */
+.progress-bar-section-wrapper {
+  padding: 0;
+  margin: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.progress-bar-section {
+  background-color: var(--surface);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.progress-bar-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.progress-bar-wrapper {
+  width: 100%;
+  height: 12px;
+  background-color: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  border-radius: 6px;
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.progress-bar-section span {
+  font-size: 0.9rem;
+  color: var(--textSecondary);
+}
+.course-tabs {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+  border-radius: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.tab-button {
+  background: none;
+  border: none;
+  color: var(--textSecondary);
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.tab-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease-out;
+}
+.tab-button.active {
+  color: var(--primary);
+}
+.tab-button.active::after {
+  transform: scaleX(1);
+}
+.tab-button:hover:not(.active) {
+  color: var(--text);
+}
+.course-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tab-content-wrapper {
+  animation: fadeInContent 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.course-section {
+  background-color: var(--surface);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-top: 0;
+}
+.course-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+.course-section h2 svg {
+  display: none; 
+}
+.description-section p {
+  line-height: 1.7;
+  color: var(--textSecondary);
+}
+.learning-objectives {
+  list-style: none;
+  padding-left: 0;
+}
+.learning-objectives li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.75rem;
+  color: var(--textSecondary);
+}
+.learning-objectives li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: bold;
+}
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.task-item label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  padding: 1rem;
+  background-color: var(--background);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.task-item:hover label {
+  background-color: #333;
+  border-color: var(--primary);
+}
+.task-item.completed label {
+  text-decoration: line-through;
+  color: var(--textSecondary);
+  background-color: #2a2a2a;
+  border-color: var(--success);
+}
+.task-item input[type="checkbox"] {
+  display: none;
+}
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.task-item input[type="checkbox"]:checked + .custom-checkbox {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+.task-item input[type="checkbox"]:checked + .custom-checkbox::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.grades-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.final-grade-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.final-grade-wrapper span:first-child {
+  font-size: 1rem;
+  color: var(--textSecondary);
+  margin-bottom: 0.5rem;
+}
+.final-grade-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.grades-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.grades-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: var(--background);
+  border-radius: 8px;
+}
+.grades-list li span:first-child {
+  color: var(--textSecondary);
+  font-size: 0.9rem;
+}
+.grade {
+  font-weight: bold;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.grade-approved {
+  color: #1f2937;
+  background-color: var(--success);
+}
+.grade-pending {
+  color: var(--textSecondary);
+  background-color: var(--border);
+}
